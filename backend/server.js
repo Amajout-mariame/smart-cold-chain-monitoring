@@ -5,6 +5,7 @@ const connectDB = require('./src/config/db');
 const authRoutes = require('./src/routes/authRoutes');
 const userRoutes = require('./src/routes/userRoutes');
 const batchRoutes = require('./src/routes/batchRoutes');
+const deviceRoutes = require('./src/routes/deviceRoutes');
 
 const app = express();
 
@@ -19,6 +20,8 @@ app.get('/api/health', (req, res) => {
 app.use('/api/auth', authRoutes);
 app.use('/api/users', userRoutes);
 app.use('/api/batches', batchRoutes);
+app.use('/api/devices', deviceRoutes);
+
 
 const PORT = process.env.PORT || 5000;
 
