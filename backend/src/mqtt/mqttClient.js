@@ -33,19 +33,17 @@ function connectMQTT({ onTelemetry, onStatus } = {}) {
     console.log('MQTT connected successfully to EMQX');
 
     client.subscribe(
-      [
-        { topic: telemetryTopic, qos: 0 },
-        { topic: statusTopic, qos: 0 },
-      ],
-      (error) => {
-        if (error) {
-          console.error('MQTT subscription error:', error.message);
-          return;
-        }
+        [telemetryTopic, statusTopic],
+        { qos: 0 },
+        (error) => {
+            if (error) {
+            console.error('MQTT subscription error:', error.message);
+            return;
+            }
 
-        console.log('Subscribed to:', telemetryTopic);
-        console.log('Subscribed to:', statusTopic);
-      }
+            console.log('Subscribed to:', telemetryTopic);
+            console.log('Subscribed to:', statusTopic);
+        }
     );
   });
 
