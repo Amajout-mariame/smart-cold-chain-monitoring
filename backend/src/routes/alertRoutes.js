@@ -7,7 +7,7 @@ const {
   markAlertAsRead,
 } = require('../controllers/alertController');
 
-const { protect, admin } = require('../middleware/authMiddleware');
+const { protect } = require('../middleware/authMiddleware');
 
 router.use(protect);
 

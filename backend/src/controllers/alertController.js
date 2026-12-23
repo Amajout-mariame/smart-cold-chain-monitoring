@@ -52,7 +52,7 @@ const markAlertAsRead = async (req, res) => {
     }
 
     alert.status = 'read';
-    alert.readBy = req.user.id;
+    alert.readBy = req.user._id;
     alert.readAt = new Date();
 
     await alert.save();
