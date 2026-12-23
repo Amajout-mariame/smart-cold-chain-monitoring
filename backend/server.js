@@ -11,6 +11,7 @@ const { connectMQTT: connectMQTTClient } = require('./src/mqtt/mqttClient');
 const { handleMeasurement } = require('./src/mqtt/measurementHandler');
 const { handleStatus } = require('./src/mqtt/statusHandler');
 const measurementRoutes = require('./src/routes/measurementRoutes');
+const alertRoutes = require('./src/routes/alertRoutes');
 
 const app = express();
 
@@ -27,6 +28,7 @@ app.use('/api/users', userRoutes);
 app.use('/api/batches', batchRoutes);
 app.use('/api/devices', deviceRoutes);
 app.use('/api/measurements', measurementRoutes);
+app.use('/api/alerts', alertRoutes);
 
 
 const PORT = process.env.PORT || 5000;
