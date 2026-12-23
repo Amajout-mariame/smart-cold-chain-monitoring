@@ -6,6 +6,7 @@ const authRoutes = require('./src/routes/authRoutes');
 const userRoutes = require('./src/routes/userRoutes');
 const batchRoutes = require('./src/routes/batchRoutes');
 const deviceRoutes = require('./src/routes/deviceRoutes');
+const { connectMQTT } = require('./src/mqtt/mqtt');
 
 const app = express();
 
@@ -25,8 +26,27 @@ app.use('/api/devices', deviceRoutes);
 
 const PORT = process.env.PORT || 5000;
 
-connectDB().then(() => {
-  app.listen(PORT, () => {
-    console.log(`🚀 Serveur démarré sur http://localhost:${PORT}`);
-  });
-});
+// connectDB().then(() => {
+//   app.listen(PORT, () => {
+//     console.log(`🚀 Serveur démarré sur http://localhost:${PORT}`);
+//   });
+// });
+
+
+connectDB()
+    .then(() => {
+
+        console.log('MongoDB connected successfully');
+
+        // Connect to MQTT Broker
+        connectMQTT();
+
+        app.listen(PORT, () => {
+            console.log(`🚀 Serveur démarré sur http://localhost:${PORT}`);
+        });
+
+    })
+    .catch((error) => {
+        console.error('Server startup error:', error);
+        process.exit(1);
+    });
