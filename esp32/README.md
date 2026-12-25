@@ -1,19 +1,19 @@
 # ESP32 - Smart Cold Chain Monitoring
 
-This sketch publishes DHT22 telemetry to EMQX Cloud Serverless and listens for
+This sketch publishes DHT11 telemetry to EMQX Cloud Serverless and listens for
 remote LED commands.
 
 ## Hardware wiring
 
 - ESP32 Dev Module
-- DHT22 sensor
+- DHT11 sensor
 - LED (or the ESP32 onboard LED)
 
 | ESP32 pin | Component |
 | --- | --- |
-| GPIO 4 | DHT22 data pin |
-| 3.3 V | DHT22 VCC |
-| GND | DHT22 GND |
+| GPIO 4 | DHT11 data pin |
+| 3.3 V | DHT11 VCC |
+| GND | DHT11 GND |
 | GPIO 2 | LED anode through a 220-330 ohm resistor |
 | GND | LED cathode |
 
@@ -36,7 +36,7 @@ Arduino core.
 
 1. Install the ESP32 Arduino core using the Boards Manager.
 2. Install the libraries listed above.
-3. Open `esp32/src/main.ino`.
+3. Open `esp32/src/main/main.ino`.
 4. Copy `esp32/config/config.example.h` to `esp32/config/config.h`.
 5. Replace the Wi-Fi placeholders in `config.h`.
 6. Replace `YOUR_MQTT_PASSWORD_HERE` with the EMQX `esp32_user` password.
@@ -49,15 +49,17 @@ Arduino core.
 
 The supplied configuration uses:
 
-- Broker: `a8de9057.aka.eu-central-1.emqxsl.com`
+- Broker: `YOUR_EMQX_BROKER_HOST`
 - Port: `8883`
 - Username: `esp32_user`
 - Device ID: `esp32-01`
 - Telemetry topic: `kit-esp32/06/A/team06A/telemetry`
 - Command topic: `kit-esp32/06/A/team06A/commands`
 
-Set `USE_SIMULATION` to `true` to generate values around 2-10 C and 30-70%
-humidity. Set it to `false` to read a physical DHT22 sensor.
+Because our DHT11 sensor is faulty, Simulation Mode is enabled by default:
+`USE_SIMULATION = true`. It generates values around 2-10 C and 30-70%
+humidity with `"source": "simulated"`. Set `USE_SIMULATION = false` to read a
+physical DHT11 sensor and publish `"source": "real"` instead.
 
 The sketch publishes telemetry every 10 seconds. It uses NTP to produce UTC
 ISO 8601 timestamps.
