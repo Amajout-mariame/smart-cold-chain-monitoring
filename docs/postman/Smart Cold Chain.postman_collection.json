@@ -145,6 +145,154 @@
       ]
     },
     {
+      "name": "Commands",
+      "item": [
+        {
+          "name": "Send LED ON",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token_admin}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"deviceId\": \"esp32-01\",\n  \"action\": \"LED_ON\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/commands",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "commands"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Send LED OFF",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token_admin}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"deviceId\": \"esp32-01\",\n  \"action\": \"LED_OFF\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:5000/api/commands",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "commands"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get All Commands",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token_admin}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/api/commands",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "commands"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Audit Logs",
+      "item": [
+        {
+          "name": "Get All Audit Logs",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{token_admin}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/api/auditlogs",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "api",
+                "auditlogs"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
       "name": "Auth - Admin test (USER)",
       "request": {
         "auth": {
@@ -204,7 +352,7 @@
         "header": [],
         "body": {
           "mode": "raw",
-          "raw": "\n\n{\n  \"email\": \"user1@coldchain.local\",\n  \"password\": \"user12345\"\n}\n\n\n\n",
+          "raw": "\n\n{\n  \"email\": \"{{user_email}}\",\n  \"password\": \"{{user_password}}\"\n}\n\n\n\n",
           "options": {
             "raw": {
               "language": "json"
@@ -259,7 +407,7 @@
         "header": [],
         "body": {
           "mode": "raw",
-          "raw": "\n\n{\n  \"email\": \"admin@coldchain.local\",\n  \"password\": \"kan9raffsttanger2024\"\n}\n\n\n\n",
+          "raw": "\n\n{\n  \"email\": \"{{admin_email}}\",\n  \"password\": \"{{admin_password}}\"\n}\n\n\n\n",
           "options": {
             "raw": {
               "language": "json"
@@ -624,17 +772,6 @@
             "api",
             "devices"
           ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "New Request",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": {
-          "raw": ""
         }
       },
       "response": []
