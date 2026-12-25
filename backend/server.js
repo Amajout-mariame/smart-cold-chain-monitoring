@@ -13,6 +13,7 @@ const { handleStatus } = require('./src/mqtt/statusHandler');
 const measurementRoutes = require('./src/routes/measurementRoutes');
 const alertRoutes = require('./src/routes/alertRoutes');
 const commandRoutes = require('./src/routes/commandRoutes');
+const auditLogRoutes = require('./src/routes/auditLogRoutes');
 
 const app = express();
 
@@ -31,6 +32,7 @@ app.use('/api/devices', deviceRoutes);
 app.use('/api/measurements', measurementRoutes);
 app.use('/api/alerts', alertRoutes);
 app.use('/api/commands', commandRoutes);
+app.use('/api/auditlogs', auditLogRoutes);
 
 
 const PORT = process.env.PORT || 5000;
