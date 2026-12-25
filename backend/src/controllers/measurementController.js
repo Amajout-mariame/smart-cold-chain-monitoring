@@ -1,5 +1,6 @@
 
 const Measurement = require('../models/Measurement');
+const mongoose = require('mongoose');
 
 const getMeasurements = async (req, res) => {
   try {
@@ -61,7 +62,89 @@ const getDeviceMeasurements = async (req, res) => {
   }
 };
 
+const getMeasurementStats = async (req, res) => {
+  try {
+    const { deviceId, batchId } = req.query;
+
+    const match = {};
+
+    if (deviceId) {
+      match.deviceId = deviceId;
+    }
+
+    if (batchId) {
+      if (!mongoose.Types.ObjectId.isValid(batchId)) {
+        return res.status(400).json({
+          success: false,
+          message: 'Invalid batchId',
+        });
+      }
+
+      match.batch = new mongoose.Types.ObjectId(batchId);
+    }
+
+    const statistics = await Measurement.aggregate([
+      {
+        $match: match,
+      },
+      {
+        $group: {
+          _id: '$deviceId',
+          totalMeasurements: {
+            $sum: 1,
+          },
+          averageTemperature: {
+            $avg: '$temperature',
+          },
+          averageHumidity: {
+            $avg: '$humidity',
+          },
+          outOfRangeCount: {
+            $sum: {
+              $cond: [
+                { $eq: ['$outOfRange', true] },
+                1,
+                0,
+              ],
+            },
+          },
+        },
+      },
+      {
+        $project: {
+          _id: 0,
+          deviceId: '$_id',
+          totalMeasurements: 1,
+          averageTemperature: 1,
+          averageHumidity: 1,
+          outOfRangeCount: 1,
+        },
+      },
+      {
+        $sort: {
+          deviceId: 1,
+        },
+      },
+    ]);
+
+    return res.status(200).json({
+      success: true,
+      count: statistics.length,
+      data: statistics,
+    });
+  } catch (error) {
+    return res.status(500).json({
+      success: false,
+      message: 'Error calculating measurement statistics',
+      error: error.message,
+    });
+  }
+};
+
 module.exports = {
   getMeasurements,
   getDeviceMeasurements,
+  getMeasurementStats,
 };
+
+
